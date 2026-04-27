@@ -30,19 +30,19 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
 
   return (
     <div className="flex-1 overflow-y-auto" style={{ backgroundColor: '#F0F2F5' }}>
-      <div className="px-8 py-5 bg-white border-b border-gray-100">
-        <p className="font-bold text-lg" style={{ color: '#003865' }}>Mis Tarjetas</p>
+      <div className="px-8 py-6 bg-white border-b border-gray-100">
+        <p className="font-bold text-xl" style={{ color: '#003865' }}>Mis Tarjetas</p>
       </div>
 
-      <div className="p-8">
+      <div className="p-6 lg:p-8 max-w-screen-xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Cards column */}
-          <div className="lg:col-span-2 flex flex-col gap-5">
-            <p className="font-bold text-sm" style={{ color: '#003865' }}>Selecciona una tarjeta</p>
+          <div className="lg:col-span-2 flex flex-col gap-6">
+            <p className="font-semibold text-sm" style={{ color: '#003865' }}>Selecciona una tarjeta</p>
             {cards.map((c, i) => (
               <button key={c.id} onClick={() => setIdx(i)}
-                className={`relative h-44 rounded-2xl p-5 text-left overflow-hidden transition-all hover:scale-105 ${i === idx ? 'ring-4' : ''}`}
-                style={{ background: 'transparent', outline: i === idx ? '3px solid #02C1D4' : 'none', outlineOffset: '2px' }}>
+                className={`relative h-48 rounded-2xl p-6 text-left overflow-hidden transition-all hover:scale-105`}
+                style={{ outline: i === idx ? '3px solid #02C1D4' : '3px solid transparent', outlineOffset: '2px' }}>
                 <div className={`absolute inset-0 bg-gradient-to-br ${c.bg} rounded-2xl`} />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex justify-between items-start">
@@ -65,12 +65,12 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
           </div>
 
           {/* Details column */}
-          <div className="lg:col-span-3 flex flex-col gap-5">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <div className="flex items-start justify-between mb-5">
+          <div className="lg:col-span-3 flex flex-col gap-6">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+              <div className="flex items-start justify-between mb-6">
                 <div>
-                  <p className="font-bold text-lg" style={{ color: '#003865' }}>{card.type}</p>
-                  <p className="text-gray-400 text-sm">{card.holder}</p>
+                  <p className="font-bold text-xl" style={{ color: '#003865' }}>{card.type}</p>
+                  <p className="text-gray-400 text-sm mt-0.5">{card.holder}</p>
                 </div>
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold ${blocked[card.id] ? 'bg-red-50 text-red-500' : 'bg-green-50 text-green-600'}`}>
                   {blocked[card.id] ? 'Bloqueada' : 'Activa'}
@@ -78,7 +78,7 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
               </div>
 
               {card.limit > 0 && (
-                <div className="mb-6">
+                <div className="mb-7">
                   <div className="flex justify-between text-sm mb-2">
                     <span className="text-gray-500">Crédito utilizado</span>
                     <span className="font-semibold" style={{ color: '#003865' }}>{fmt(card.used)} / {fmt(card.limit)}</span>
@@ -86,7 +86,7 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
                   <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
                     <div className="h-full rounded-full transition-all" style={{ width: `${used}%`, backgroundColor: used > 80 ? '#EF4444' : '#02C1D4' }} />
                   </div>
-                  <div className="flex justify-between mt-1.5">
+                  <div className="flex justify-between mt-2">
                     <span className="text-xs text-gray-400">Disponible: {fmt(card.limit - card.used)}</span>
                     <span className="text-xs text-gray-400">{Math.round(used)}% utilizado</span>
                   </div>
@@ -94,14 +94,14 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
               )}
 
               {/* Action buttons */}
-              <div className="grid grid-cols-2 gap-3 mb-5">
+              <div className="grid grid-cols-2 gap-4 mb-6">
                 <button onClick={reveal}
-                  className="flex items-center gap-2 p-3 rounded-xl border-2 text-sm font-medium transition-all hover:bg-gray-50"
+                  className="flex items-center gap-2 p-4 rounded-xl border-2 text-sm font-medium transition-all hover:bg-gray-50"
                   style={{ borderColor: '#E5E7EB', color: '#003865' }}>
                   <span>👁</span> {revealed[card.id] ? 'Ocultar número' : 'Ver número completo'}
                 </button>
                 <button onClick={block}
-                  className="flex items-center gap-2 p-3 rounded-xl border-2 text-sm font-medium transition-all hover:bg-gray-50"
+                  className="flex items-center gap-2 p-4 rounded-xl border-2 text-sm font-medium transition-all hover:bg-gray-50"
                   style={{ borderColor: blocked[card.id] ? '#22C55E' : '#EF4444', color: blocked[card.id] ? '#22C55E' : '#EF4444' }}>
                   <span>{blocked[card.id] ? '🔓' : '🔒'}</span> {blocked[card.id] ? 'Desbloquear' : 'Bloquear tarjeta'}
                 </button>
@@ -115,7 +115,7 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
                 <Toggle label="Compras internacionales" sub="Transacciones en el exterior" icon="🌍" border
                   value={intl[card.id] ?? false}
                   onChange={() => { setIntl(n => ({ ...n, [card.id]: !n[card.id] })); window.clarity?.('set', 'card_toggle', 'international'); }} />
-                <div className="flex items-center justify-between px-4 py-3 border-t border-gray-50">
+                <div className="flex items-center justify-between px-4 py-4 border-t border-gray-50">
                   <div className="flex items-center gap-3">
                     <span className="text-xl">🔔</span>
                     <div>
@@ -129,23 +129,23 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
             </div>
 
             {/* Card info */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-              <p className="font-bold text-sm mb-3" style={{ color: '#003865' }}>Información de la tarjeta</p>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
-                  <p className="text-xs text-gray-400 mb-0.5">Número</p>
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <p className="font-bold text-base mb-4" style={{ color: '#003865' }}>Información de la tarjeta</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
+                  <p className="text-xs text-gray-400 mb-1">Número</p>
                   <p className="text-sm font-mono font-semibold text-gray-700">{card.number}</p>
                 </div>
-                <div className="p-3 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
-                  <p className="text-xs text-gray-400 mb-0.5">Vencimiento</p>
+                <div className="p-4 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
+                  <p className="text-xs text-gray-400 mb-1">Vencimiento</p>
                   <p className="text-sm font-semibold text-gray-700">{card.expiry}</p>
                 </div>
-                <div className="p-3 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
-                  <p className="text-xs text-gray-400 mb-0.5">Titular</p>
+                <div className="p-4 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
+                  <p className="text-xs text-gray-400 mb-1">Titular</p>
                   <p className="text-sm font-semibold text-gray-700">{card.holder}</p>
                 </div>
-                <div className="p-3 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
-                  <p className="text-xs text-gray-400 mb-0.5">CVV</p>
+                <div className="p-4 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>
+                  <p className="text-xs text-gray-400 mb-1">CVV</p>
                   <p className="text-sm font-semibold text-gray-700">•••</p>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
 
 function Toggle({ label, sub, icon, value, onChange, border }: { label: string; sub: string; icon: string; value: boolean; onChange: () => void; border?: boolean }) {
   return (
-    <div className={`flex items-center justify-between px-4 py-3 ${border ? 'border-t border-gray-50' : ''}`}>
+    <div className={`flex items-center justify-between px-4 py-4 ${border ? 'border-t border-gray-50' : ''}`}>
       <div className="flex items-center gap-3">
         <span className="text-xl">{icon}</span>
         <div>

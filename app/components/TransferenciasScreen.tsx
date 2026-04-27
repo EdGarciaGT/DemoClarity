@@ -62,7 +62,7 @@ export default function TransferenciasScreen({ navigate: _navigate }: Props) {
       </div>
 
       <div className="p-8">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           {/* Stepper */}
           <div className="flex items-center mb-8">
             {steps.map((s, i) => (
@@ -112,7 +112,7 @@ export default function TransferenciasScreen({ navigate: _navigate }: Props) {
               <div className="space-y-5">
                 <div>
                   <p className="font-bold text-base mb-3" style={{ color: '#003865' }}>Banco destino</p>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     {BANKS.map(b => (
                       <button key={b} onClick={() => setToBank(b)}
                         className="p-3 rounded-xl text-sm font-medium border-2 transition-all hover:border-blue-200 text-left"

@@ -12,27 +12,27 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
   useEffect(() => { window.clarity?.('set', 'screen', 'Perfil'); }, []);
 
   const settings = [
-    { icon: '🔑', label: 'Cambiar PIN', sub: 'Última modificación hace 30 días', action: 'Cambiar' },
-    { icon: '👆', label: 'Biometría', sub: 'Huella dactilar vinculada', badge: 'Activo' },
-    { icon: '🔔', label: 'Notificaciones', sub: 'Push y SMS habilitados', badge: 'Activo' },
-    { icon: '📱', label: 'Dispositivos vinculados', sub: '2 dispositivos activos', action: 'Gestionar' },
-    { icon: '🌐', label: 'Idioma y región', sub: 'Español — Guatemala', action: 'Cambiar' },
-    { icon: '🌙', label: 'Apariencia', sub: 'Tema claro', action: 'Cambiar' },
+    { icon: '🔑', label: 'Cambiar PIN',            sub: 'Última modificación hace 30 días',  action: 'Cambiar' },
+    { icon: '👆', label: 'Biometría',               sub: 'Huella dactilar vinculada',          badge: 'Activo' },
+    { icon: '🔔', label: 'Notificaciones',          sub: 'Push y SMS habilitados',             badge: 'Activo' },
+    { icon: '📱', label: 'Dispositivos vinculados', sub: '2 dispositivos activos',             action: 'Gestionar' },
+    { icon: '🌐', label: 'Idioma y región',         sub: 'Español — Guatemala',                action: 'Cambiar' },
+    { icon: '🌙', label: 'Apariencia',              sub: 'Tema claro',                         action: 'Cambiar' },
   ];
 
   return (
     <div className="flex-1 overflow-y-auto" style={{ backgroundColor: '#F0F2F5' }}>
-      <div className="px-8 py-5 bg-white border-b border-gray-100">
-        <p className="font-bold text-lg" style={{ color: '#003865' }}>Mi Perfil</p>
+      <div className="px-8 py-6 bg-white border-b border-gray-100">
+        <p className="font-bold text-xl" style={{ color: '#003865' }}>Mi Perfil</p>
       </div>
 
-      <div className="p-8">
+      <div className="p-6 lg:p-8 max-w-screen-xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left — user card */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-6">
             {/* Profile card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <div className="flex items-center gap-4 mb-5">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+              <div className="flex items-center gap-4 mb-6">
                 <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-white shrink-0"
                   style={{ backgroundColor: '#003865' }}>EG</div>
                 <div>
@@ -43,7 +43,7 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
                   </span>
                 </div>
               </div>
-              <div className="space-y-2 text-sm border-t border-gray-50 pt-4">
+              <div className="space-y-3 text-sm border-t border-gray-50 pt-5">
                 <div className="flex items-center gap-2 text-gray-600"><span>📧</span> edgarrafael.garciaflores@gmail.com</div>
                 <div className="flex items-center gap-2 text-gray-600"><span>📞</span> +502 5555-1234</div>
                 <div className="flex items-center gap-2 text-gray-600"><span>📍</span> Guatemala, GT</div>
@@ -51,10 +51,10 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
             </div>
 
             {/* Patrimony */}
-            <div className="rounded-2xl p-6 text-white" style={{ background: 'linear-gradient(135deg,#003865,#005a9e)' }}>
+            <div className="rounded-2xl p-7 text-white" style={{ background: 'linear-gradient(135deg,#003865,#005a9e)' }}>
               <p className="text-blue-200 text-xs mb-1">Patrimonio estimado</p>
               <p className="text-3xl font-bold">{fmt(totalBalance)}</p>
-              <div className="flex gap-5 mt-4">
+              <div className="flex gap-6 mt-5">
                 <div>
                   <p className="text-blue-200 text-xs">Cuentas</p>
                   <p className="text-white font-bold">{accounts.length}</p>
@@ -72,11 +72,11 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
           </div>
 
           {/* Right — products + settings */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
+          <div className="lg:col-span-2 flex flex-col gap-7">
             {/* Products */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-              <div className="px-6 py-4 border-b border-gray-50">
-                <p className="font-bold text-sm" style={{ color: '#003865' }}>Mis productos</p>
+              <div className="px-6 py-5 border-b border-gray-50">
+                <p className="font-bold text-base" style={{ color: '#003865' }}>Mis productos</p>
               </div>
               <div className="divide-y divide-gray-50">
                 {accounts.map(a => (
@@ -105,8 +105,8 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
 
             {/* Settings */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-              <div className="px-6 py-4 border-b border-gray-50">
-                <p className="font-bold text-sm" style={{ color: '#003865' }}>Configuración y seguridad</p>
+              <div className="px-6 py-5 border-b border-gray-50">
+                <p className="font-bold text-base" style={{ color: '#003865' }}>Configuración y seguridad</p>
               </div>
               <div className="divide-y divide-gray-50">
                 {settings.map(s => (
@@ -127,16 +127,16 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
             </div>
 
             {/* Support */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
-                { icon: '💬', label: 'Chat en línea', sub: 'Disponible 24/7' },
-                { icon: '📞', label: '1801-123-4567', sub: 'Línea bancaria' },
-                { icon: '❓', label: 'Centro de ayuda', sub: 'Preguntas frecuentes' },
+                { icon: '💬', label: 'Chat en línea',    sub: 'Disponible 24/7' },
+                { icon: '📞', label: '1801-123-4567',    sub: 'Línea bancaria' },
+                { icon: '❓', label: 'Centro de ayuda',  sub: 'Preguntas frecuentes' },
               ].map(item => (
-                <button key={item.label} className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-left hover:shadow-md transition-shadow">
+                <button key={item.label} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left hover:shadow-md transition-shadow">
                   <span className="text-2xl">{item.icon}</span>
-                  <p className="text-sm font-semibold mt-2" style={{ color: '#003865' }}>{item.label}</p>
-                  <p className="text-xs text-gray-400">{item.sub}</p>
+                  <p className="text-sm font-semibold mt-3" style={{ color: '#003865' }}>{item.label}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{item.sub}</p>
                 </button>
               ))}
             </div>

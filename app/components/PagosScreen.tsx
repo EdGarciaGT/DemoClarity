@@ -25,15 +25,15 @@ export default function PagosScreen({ navigate: _navigate }: Props) {
 
   if (done && selected) return (
     <div className="flex-1 overflow-y-auto" style={{ backgroundColor: '#F0F2F5' }}>
-      <div className="px-8 py-5 bg-white border-b border-gray-100">
-        <p className="font-bold text-lg" style={{ color: '#003865' }}>Pago de servicios</p>
+      <div className="px-8 py-6 bg-white border-b border-gray-100">
+        <p className="font-bold text-xl" style={{ color: '#003865' }}>Pago de servicios</p>
       </div>
-      <div className="p-8 flex justify-center">
+      <div className="p-6 lg:p-8 flex justify-center">
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 w-full max-w-md text-center">
-          <div className="w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto mb-5" style={{ backgroundColor: '#E6FCF9' }}>✅</div>
+          <div className="w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto mb-6" style={{ backgroundColor: '#E6FCF9' }}>✅</div>
           <p className="font-bold text-2xl mb-2" style={{ color: '#003865' }}>¡Pago realizado!</p>
-          <p className="text-gray-500 mb-6">{selected.name} — Q {amount}</p>
-          <div className="text-left space-y-0 mb-8 border rounded-xl overflow-hidden border-gray-100">
+          <p className="text-gray-500 mb-7">{selected.name} — Q {amount}</p>
+          <div className="text-left mb-8 border rounded-xl overflow-hidden border-gray-100">
             <SRow label="Servicio" value={`${selected.icon} ${selected.name}`} />
             <SRow label="Referencia" value={refNum} />
             <SRow label="Monto pagado" value={`Q ${amount}`} large />
@@ -50,21 +50,21 @@ export default function PagosScreen({ navigate: _navigate }: Props) {
 
   return (
     <div className="flex-1 overflow-y-auto" style={{ backgroundColor: '#F0F2F5' }}>
-      <div className="px-8 py-5 bg-white border-b border-gray-100">
-        <p className="font-bold text-lg" style={{ color: '#003865' }}>Pago de servicios</p>
+      <div className="px-8 py-6 bg-white border-b border-gray-100">
+        <p className="font-bold text-xl" style={{ color: '#003865' }}>Pago de servicios</p>
       </div>
 
-      <div className="p-8">
+      <div className="p-6 lg:p-8 max-w-screen-xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Services grid */}
           <div>
-            <p className="font-bold text-sm mb-4" style={{ color: '#003865' }}>
+            <p className="font-semibold text-base mb-5" style={{ color: '#003865' }}>
               {selected ? '✓ Servicio seleccionado' : 'Selecciona el servicio a pagar'}
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {services.map(s => (
                 <button key={s.id} onClick={() => selectService(s)}
-                  className="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all hover:border-blue-200 hover:shadow-sm"
+                  className="flex flex-col items-center gap-3 p-5 rounded-2xl border-2 transition-all hover:border-blue-200 hover:shadow-sm"
                   style={{
                     borderColor: selected?.id === s.id ? '#02C1D4' : '#E5E7EB',
                     backgroundColor: selected?.id === s.id ? '#F0FBFC' : 'white',
@@ -79,10 +79,10 @@ export default function PagosScreen({ navigate: _navigate }: Props) {
 
           {/* Payment form */}
           <div>
-            <p className="font-bold text-sm mb-4" style={{ color: '#003865' }}>Datos del pago</p>
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-5">
+            <p className="font-semibold text-base mb-5" style={{ color: '#003865' }}>Datos del pago</p>
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7 space-y-6">
               {selected ? (
-                <div className="flex items-center gap-3 p-3 rounded-xl" style={{ backgroundColor: '#F0FBFC' }}>
+                <div className="flex items-center gap-3 p-4 rounded-xl" style={{ backgroundColor: '#F0FBFC' }}>
                   <span className="text-2xl">{selected.icon}</span>
                   <div>
                     <p className="font-bold text-sm" style={{ color: '#003865' }}>{selected.name}</p>
@@ -90,17 +90,17 @@ export default function PagosScreen({ navigate: _navigate }: Props) {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-gray-50 text-center text-sm text-gray-400">
+                <div className="p-5 rounded-xl bg-gray-50 text-center text-sm text-gray-400">
                   Selecciona un servicio para continuar
                 </div>
               )}
 
               <div>
-                <label className="block text-sm font-semibold mb-2" style={{ color: '#003865' }}>Cuenta a debitar</label>
-                <div className="flex flex-col gap-2">
+                <label className="block text-sm font-semibold mb-3" style={{ color: '#003865' }}>Cuenta a debitar</label>
+                <div className="flex flex-col gap-3">
                   {accounts.map((a, i) => (
                     <button key={a.id} onClick={() => setAcctIdx(i)}
-                      className="flex items-center justify-between p-3 rounded-xl border-2 text-left transition-all"
+                      className="flex items-center justify-between p-4 rounded-xl border-2 text-left transition-all"
                       style={{ borderColor: i === acctIdx ? '#02C1D4' : '#E5E7EB', backgroundColor: i === acctIdx ? '#F0FBFC' : 'transparent' }}>
                       <div>
                         <p className="text-sm font-medium" style={{ color: '#003865' }}>{a.alias}</p>
