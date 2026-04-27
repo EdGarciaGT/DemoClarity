@@ -17,10 +17,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="bg-[#003865] min-h-screen flex items-center justify-center p-0 md:p-4">
-        <div className="w-full max-w-sm h-screen md:h-[780px] md:rounded-3xl md:shadow-2xl bg-[#F5F7FA] relative overflow-hidden flex flex-col">
-          {children}
-        </div>
+      <body className="min-h-screen" style={{ backgroundColor: '#F0F2F5', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+        {children}
       </body>
     </html>
   );

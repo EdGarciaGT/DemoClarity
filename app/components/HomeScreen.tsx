@@ -4,117 +4,136 @@ import { accounts, transactions, fmt } from '../data/banking';
 import type { Screen } from '../page';
 
 declare global { interface Window { clarity?: (...a: unknown[]) => void } }
-
 interface Props { navigate: (s: Screen) => void }
 
 export default function HomeScreen({ navigate }: Props) {
-  const [acctIdx, setAcctIdx] = useState(0);
   const [showBalance, setShowBalance] = useState(true);
-  const acc = accounts[acctIdx];
-  const recent = transactions.filter(t => t.accountId === acc.id).slice(0, 4);
 
-  useEffect(() => {
-    window.clarity?.('set', 'screen', 'Home');
-  }, []);
+  useEffect(() => { window.clarity?.('set', 'screen', 'Home'); }, []);
+
+  const totalGTQ = accounts.reduce((s, a) => s + (a.currency === 'USD' ? a.balance * 7.8 : a.balance), 0);
+  const recent = transactions.slice(0, 6);
 
   const quickActions = [
-    { label: 'Transferir', icon: '⇄', screen: 'transferencias' as Screen },
-    { label: 'Pagar', icon: '⚡', screen: 'pagos' as Screen },
-    { label: 'Tarjetas', icon: '💳', screen: 'tarjetas' as Screen },
-    { label: 'Historial', icon: '📋', screen: 'movimientos' as Screen },
+    { label: 'Transferir', icon: '⇄', screen: 'transferencias' as Screen, color: '#003865' },
+    { label: 'Pagar servicio', icon: '⚡', screen: 'pagos' as Screen, color: '#005a9e' },
+    { label: 'Mis tarjetas', icon: '💳', screen: 'tarjetas' as Screen, color: '#02A1B2' },
+    { label: 'Movimientos', icon: '📋', screen: 'movimientos' as Screen, color: '#0191a0' },
   ];
 
   return (
-    <div className="flex flex-col min-h-full" style={{ backgroundColor: '#F5F7FA' }}>
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 pt-5 pb-4" style={{ backgroundColor: '#003865' }}>
+    <div className="flex-1 overflow-y-auto" style={{ backgroundColor: '#F0F2F5' }}>
+      {/* Top bar */}
+      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-gray-100">
         <div>
-          <p className="text-blue-200 text-xs">Bienvenido</p>
-          <p className="text-white font-semibold text-base">Edgar García</p>
+          <p className="text-gray-500 text-sm">Buenos días,</p>
+          <p className="font-bold text-lg" style={{ color: '#003865' }}>Edgar García</p>
         </div>
-        <div className="flex gap-2">
-          <button className="w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(255,255,255,0.12)' }}>
-            <span className="text-white text-sm">🔔</span>
-          </button>
-          <button className="w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(255,255,255,0.12)' }}>
-            <span className="text-white text-sm">👤</span>
-          </button>
+        <div className="flex items-center gap-3">
+          <span className="text-xs text-gray-400">Domingo, 26 de Abril 2026</span>
+          <button className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-sm hover:bg-gray-200 transition-colors">🔔</button>
         </div>
       </div>
 
-      {/* Balance card */}
-      <div className="mx-4 -mt-1 rounded-2xl p-5 shadow-lg" style={{ background: 'linear-gradient(135deg,#003865 0%,#005a9e 100%)' }}>
-        {/* Account tabs */}
-        <div className="flex gap-2 mb-4">
-          {accounts.map((a, i) => (
-            <button key={a.id} onClick={() => setAcctIdx(i)}
-              className="px-3 py-1 rounded-full text-xs transition-all"
-              style={{ backgroundColor: i === acctIdx ? '#02C1D4' : 'rgba(255,255,255,0.15)', color: 'white' }}>
-              {a.number}
+      <div className="p-8">
+        {/* Stats row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          {/* Total patrimony */}
+          <div className="md:col-span-1 rounded-2xl p-6 text-white"
+            style={{ background: 'linear-gradient(135deg,#003865,#005a9e)' }}>
+            <p className="text-blue-200 text-xs mb-1">Patrimonio total</p>
+            <div className="flex items-center gap-2 mb-1">
+              <p className="text-3xl font-bold">{showBalance ? fmt(totalGTQ) : 'Q ••••••'}</p>
+              <button onClick={() => setShowBalance(v => !v)} className="text-blue-200 text-lg opacity-70 hover:opacity-100">{showBalance ? '👁' : '🙈'}</button>
+            </div>
+            <p className="text-blue-200 text-xs">Equivalente estimado en GTQ</p>
+          </div>
+
+          {/* Account cards */}
+          {accounts.slice(0, 2).map(a => (
+            <div key={a.id} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+              <div className="flex justify-between items-start mb-3">
+                <p className="text-xs text-gray-400">{a.type}</p>
+                <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: '#EBF5FF', color: '#003865' }}>{a.currency}</span>
+              </div>
+              <p className="font-bold text-xl mb-1" style={{ color: '#003865' }}>
+                {showBalance ? fmt(a.balance, a.currency === 'USD' ? '$' : 'Q') : '••••••'}
+              </p>
+              <p className="text-xs text-gray-400">{a.alias} · {a.number}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Quick actions */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {quickActions.map(a => (
+            <button key={a.label} onClick={() => navigate(a.screen)}
+              className="bg-white rounded-2xl p-5 flex flex-col items-center gap-3 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition-all group">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+                style={{ backgroundColor: '#EBF5FF' }}>
+                {a.icon}
+              </div>
+              <span className="text-sm font-semibold" style={{ color: '#003865' }}>{a.label}</span>
             </button>
           ))}
         </div>
-        <p className="text-blue-200 text-xs mb-1">{acc.alias} · {acc.type}</p>
-        <div className="flex items-center gap-2">
-          <p className="text-white font-bold text-3xl">
-            {showBalance ? fmt(acc.balance, acc.currency === 'USD' ? '$' : 'Q') : '••••••'}
-          </p>
-          <button onClick={() => setShowBalance(v => !v)} className="text-blue-200 text-lg">
-            {showBalance ? '👁' : '🙈'}
-          </button>
-        </div>
-        <p className="text-blue-200 text-xs mt-1">Saldo disponible</p>
-      </div>
 
-      {/* Quick actions */}
-      <div className="flex justify-around mx-4 mt-4 p-3 rounded-2xl bg-white shadow-sm">
-        {quickActions.map(a => (
-          <button key={a.label} onClick={() => navigate(a.screen)}
-            className="flex flex-col items-center gap-1 px-2">
-            <div className="w-11 h-11 rounded-full flex items-center justify-center text-xl"
-              style={{ backgroundColor: '#EBF5FF' }}>
-              {a.icon}
+        {/* Main content grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Transactions */}
+          <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-50">
+              <p className="font-bold text-base" style={{ color: '#003865' }}>Movimientos recientes</p>
+              <button onClick={() => navigate('movimientos')} className="text-sm font-medium hover:opacity-70 transition-opacity" style={{ color: '#02C1D4' }}>
+                Ver todos →
+              </button>
             </div>
-            <span className="text-xs font-medium" style={{ color: '#003865' }}>{a.label}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Recent movements */}
-      <div className="mx-4 mt-4 rounded-2xl bg-white shadow-sm overflow-hidden">
-        <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <p className="font-semibold text-sm" style={{ color: '#003865' }}>Movimientos recientes</p>
-          <button onClick={() => navigate('movimientos')} className="text-xs" style={{ color: '#02C1D4' }}>
-            Ver todos
-          </button>
-        </div>
-        {recent.map((t, i) => (
-          <div key={t.id} className={`flex items-center gap-3 px-4 py-3 ${i < recent.length - 1 ? 'border-b border-gray-50' : ''}`}>
-            <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-50 text-lg shrink-0">
-              {t.icon}
+            <div>
+              {recent.map((t, i) => (
+                <div key={t.id} className={`flex items-center gap-4 px-6 py-3.5 hover:bg-gray-50 transition-colors cursor-default ${i < recent.length - 1 ? 'border-b border-gray-50' : ''}`}>
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-50 text-lg shrink-0">{t.icon}</div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-800">{t.description}</p>
+                    <p className="text-xs text-gray-400">{t.date} · {t.time} · <span className="font-mono">{t.ref}</span></p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className={`text-sm font-semibold ${t.type === 'credit' ? 'text-green-600' : 'text-gray-700'}`}>
+                      {t.type === 'credit' ? '+' : '-'}{fmt(t.amount)}
+                    </p>
+                    <span className="text-xs text-green-500">{t.status}</span>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-800 truncate">{t.description}</p>
-              <p className="text-xs text-gray-400">{t.date} · {t.time}</p>
-            </div>
-            <p className={`text-sm font-semibold shrink-0 ${t.type === 'credit' ? 'text-green-600' : 'text-gray-800'}`}>
-              {t.type === 'credit' ? '+' : '-'}{fmt(t.amount)}
-            </p>
           </div>
-        ))}
-      </div>
 
-      {/* Loan banner */}
-      <div className="mx-4 mt-4 mb-4 rounded-2xl p-4 flex items-center gap-3"
-        style={{ background: 'linear-gradient(135deg,#FFB91C,#ff9800)' }}>
-        <span className="text-2xl">🏠</span>
-        <div className="flex-1">
-          <p className="font-bold text-sm text-white">Crédito preaprobado</p>
-          <p className="text-xs text-yellow-100">Hasta Q 150,000 · Tasa preferencial</p>
+          {/* Right panel */}
+          <div className="flex flex-col gap-5">
+            {/* Third account */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+              <p className="text-xs text-gray-400 mb-2">{accounts[2].type}</p>
+              <p className="font-bold text-xl mb-1" style={{ color: '#003865' }}>
+                {showBalance ? fmt(accounts[2].balance, '$') : '$••••••'}
+              </p>
+              <p className="text-xs text-gray-400">{accounts[2].alias} · {accounts[2].number}</p>
+            </div>
+
+            {/* Loan banner */}
+            <div className="rounded-2xl p-5 text-white" style={{ background: 'linear-gradient(135deg,#FFB91C,#ff9800)' }}>
+              <p className="text-lg font-bold mb-1">🏠 Crédito preaprobado</p>
+              <p className="text-sm opacity-90 mb-3">Hasta Q 150,000 a tasa preferencial</p>
+              <button className="bg-white text-xs font-bold px-4 py-2 rounded-xl" style={{ color: '#FF9800' }}>
+                Solicitar ahora
+              </button>
+            </div>
+
+            {/* Security tip */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+              <p className="font-semibold text-sm mb-2" style={{ color: '#003865' }}>🔒 Tip de seguridad</p>
+              <p className="text-xs text-gray-500 leading-relaxed">Nunca compartas tu PIN ni contraseñas con nadie. Banco Demo jamás te los solicitará.</p>
+            </div>
+          </div>
         </div>
-        <button className="px-3 py-1 bg-white rounded-full text-xs font-semibold" style={{ color: '#FFB91C' }}>
-          Ver más
-        </button>
       </div>
     </div>
   );

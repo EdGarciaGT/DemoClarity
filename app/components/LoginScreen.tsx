@@ -13,14 +13,9 @@ export default function LoginScreen({ onLogin }: Props) {
   const [attempts, setAttempts] = useState(0);
   const [shake, setShake] = useState(false);
 
-  useEffect(() => {
-    window.clarity?.('set', 'screen', 'Login');
-  }, []);
+  useEffect(() => { window.clarity?.('set', 'screen', 'Login'); }, []);
 
-  const press = (d: string) => {
-    if (pin.length < 4) setPin(p => p + d);
-  };
-
+  const press = (d: string) => { if (pin.length < 4) setPin(p => p + d); };
   const del = () => setPin(p => p.slice(0, -1));
 
   const submit = () => {
@@ -32,83 +27,103 @@ export default function LoginScreen({ onLogin }: Props) {
       const next = attempts + 1;
       setAttempts(next);
       window.clarity?.('set', 'login_failed', String(next));
-      setError('PIN incorrecto');
-      setShake(true);
-      setPin('');
-      setTimeout(() => { setShake(false); setError(''); }, 800);
+      setError('PIN incorrecto. Intenta de nuevo.');
+      setShake(true); setPin('');
+      setTimeout(() => { setShake(false); setError(''); }, 900);
     }
-  };
-
-  const biometric = () => {
-    window.clarity?.('set', 'login_method', 'biometric');
-    window.clarity?.('identify', 'demo-user-001');
-    onLogin();
   };
 
   const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-between py-10 px-6" style={{ background: 'linear-gradient(160deg,#003865 0%,#005a9e 100%)' }}>
-      {/* Logo */}
-      <div className="flex flex-col items-center gap-2 mt-4">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{ backgroundColor: '#02C1D4' }}>
-          <span className="text-white font-bold text-2xl">BD</span>
+    <div className="min-h-screen flex" style={{ backgroundColor: '#F0F2F5' }}>
+      {/* Left panel */}
+      <div className="hidden lg:flex flex-col justify-between w-96 p-10 text-white"
+        style={{ background: 'linear-gradient(160deg,#003865 0%,#005a9e 100%)' }}>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm"
+            style={{ backgroundColor: '#02C1D4' }}>BD</div>
+          <span className="font-bold text-lg">Banco Demo</span>
         </div>
-        <span className="text-white font-bold text-xl tracking-wide">Banco Demo</span>
-        <span className="text-blue-200 text-sm">Banca en línea</span>
+        <div>
+          <p className="text-4xl font-bold leading-tight mb-4">Tu banco,<br/>donde estés.</p>
+          <p className="text-blue-200 text-sm leading-relaxed">
+            Administra tus cuentas, realiza transferencias y paga servicios de forma segura desde cualquier dispositivo.
+          </p>
+        </div>
+        <div className="flex flex-col gap-3">
+          {['Transferencias en tiempo real','Pago de servicios en línea','Seguridad de última generación'].map(f => (
+            <div key={f} className="flex items-center gap-2">
+              <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#02C1D4' }}>
+                <span className="text-white text-xs">✓</span>
+              </div>
+              <span className="text-sm text-blue-100">{f}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* PIN display */}
-      <div className="flex flex-col items-center gap-6 w-full">
-        <p className="text-white text-base">Ingresa tu PIN</p>
-        <div className={`flex gap-4 transition-all ${shake ? 'animate-pulse' : ''}`}>
-          {[0,1,2,3].map(i => (
-            <div key={i} className="w-4 h-4 rounded-full border-2 border-white transition-all"
-              style={{ backgroundColor: pin.length > i ? 'white' : 'transparent' }} />
-          ))}
-        </div>
-        {error && <p className="text-red-300 text-sm">{error}</p>}
-        {attempts >= 2 && !error && (
-          <p className="text-yellow-300 text-sm">💡 PIN de demo: 1234</p>
-        )}
+      {/* Right panel — login form */}
+      <div className="flex-1 flex items-center justify-center p-8">
+        <div className="w-full max-w-sm">
+          <div className="lg:hidden flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white text-sm"
+              style={{ backgroundColor: '#003865' }}>BD</div>
+            <span className="font-bold text-lg" style={{ color: '#003865' }}>Banco Demo</span>
+          </div>
 
-        {/* Keypad */}
-        <div className="grid grid-cols-3 gap-3 w-full max-w-[260px]">
-          {keys.map((k, i) => (
-            k === '' ? <div key={i} /> :
-            k === '⌫' ? (
-              <button key={i} onClick={del}
-                className="h-14 rounded-2xl flex items-center justify-center text-white text-xl font-light active:opacity-60"
-                style={{ backgroundColor: 'rgba(255,255,255,0.12)' }}>
-                ⌫
-              </button>
-            ) : (
-              <button key={i} onClick={() => press(k)}
-                className="h-14 rounded-2xl flex items-center justify-center text-white text-xl font-medium active:opacity-60 transition-opacity"
-                style={{ backgroundColor: 'rgba(255,255,255,0.12)' }}>
-                {k}
-              </button>
-            )
-          ))}
-        </div>
+          <h1 className="text-2xl font-bold mb-1" style={{ color: '#003865' }}>Bienvenido</h1>
+          <p className="text-gray-500 text-sm mb-8">Ingresa tu PIN de 4 dígitos para continuar</p>
 
-        {/* Enter */}
-        {pin.length === 4 && (
-          <button onClick={submit}
-            className="w-full max-w-[260px] h-12 rounded-2xl text-white font-semibold text-base transition-opacity active:opacity-70"
-            style={{ backgroundColor: '#02C1D4' }}>
-            Ingresar
+          {/* PIN dots */}
+          <div className={`flex justify-center gap-4 mb-6 ${shake ? 'animate-pulse' : ''}`}>
+            {[0,1,2,3].map(i => (
+              <div key={i} className="w-4 h-4 rounded-full border-2 transition-all"
+                style={{ borderColor: '#003865', backgroundColor: pin.length > i ? '#003865' : 'transparent' }} />
+            ))}
+          </div>
+
+          {error && (
+            <div className="mb-4 px-4 py-2 rounded-xl text-sm text-center text-red-600" style={{ backgroundColor: '#FFF0F0' }}>
+              {error}
+            </div>
+          )}
+          {attempts >= 2 && !error && (
+            <div className="mb-4 px-4 py-2 rounded-xl text-sm text-center" style={{ backgroundColor: '#FFFBEB', color: '#92400E' }}>
+              💡 PIN de demo: <strong>1234</strong>
+            </div>
+          )}
+
+          {/* Keypad */}
+          <div className="grid grid-cols-3 gap-3 mb-4">
+            {keys.map((k, i) => (
+              k === '' ? <div key={i} /> :
+              k === '⌫' ? (
+                <button key={i} onClick={del}
+                  className="h-14 rounded-2xl flex items-center justify-center text-xl font-light border transition-colors hover:bg-gray-50 active:bg-gray-100"
+                  style={{ borderColor: '#E5E7EB', color: '#6B7280' }}>⌫</button>
+              ) : (
+                <button key={i} onClick={() => press(k)}
+                  className="h-14 rounded-2xl flex items-center justify-center text-xl font-medium border transition-colors hover:bg-gray-50 active:bg-gray-100"
+                  style={{ borderColor: '#E5E7EB', color: '#111827' }}>{k}</button>
+              )
+            ))}
+          </div>
+
+          {pin.length === 4 && (
+            <button onClick={submit}
+              className="w-full h-12 rounded-2xl text-white font-semibold transition-opacity hover:opacity-90 mb-3"
+              style={{ backgroundColor: '#003865' }}>
+              Ingresar
+            </button>
+          )}
+
+          <button onClick={() => { window.clarity?.('set', 'login_method', 'biometric'); window.clarity?.('identify', 'demo-user-001'); onLogin(); }}
+            className="w-full h-12 rounded-2xl font-semibold text-sm border transition-colors hover:bg-gray-50 flex items-center justify-center gap-2"
+            style={{ borderColor: '#E5E7EB', color: '#003865' }}>
+            <span>👆</span> Acceso con huella dactilar
           </button>
-        )}
-      </div>
-
-      {/* Biometric */}
-      <div className="flex flex-col items-center gap-3">
-        <button onClick={biometric} className="flex flex-col items-center gap-1 opacity-80 hover:opacity-100 transition-opacity">
-          <span className="text-3xl">👆</span>
-          <span className="text-blue-200 text-xs">Usar huella dactilar</span>
-        </button>
-        <p className="text-blue-300 text-xs">v1.0 · Demo</p>
+        </div>
       </div>
     </div>
   );
