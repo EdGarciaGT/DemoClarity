@@ -12,6 +12,11 @@ export default function HomeScreen({ navigate }: Props) {
   useEffect(() => { window.clarity?.('set', 'screen', 'Home'); }, []);
 
   const totalGTQ = accounts.reduce((s, a) => s + (a.currency === 'USD' ? a.balance * 7.8 : a.balance), 0);
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+  const dateStr = new Date().toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const dateFormatted = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
   const recent = transactions.slice(0, 6);
 
   const quickActions = [
@@ -26,11 +31,11 @@ export default function HomeScreen({ navigate }: Props) {
       {/* Top bar */}
       <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-gray-100">
         <div>
-          <p className="text-gray-500 text-sm">Buenos días,</p>
+          <p className="text-gray-500 text-sm">{greeting},</p>
           <p className="font-bold text-lg" style={{ color: '#003865' }}>Edgar García</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400">Domingo, 26 de Abril 2026</span>
+          <span className="text-xs text-gray-400">{dateFormatted}</span>
           <button className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-sm hover:bg-gray-200 transition-colors">🔔</button>
         </div>
       </div>

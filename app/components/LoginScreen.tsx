@@ -76,7 +76,7 @@ export default function LoginScreen({ onLogin }: Props) {
           <p className="text-gray-500 text-sm mb-8">Ingresa tu PIN de 4 dígitos para continuar</p>
 
           {/* PIN dots */}
-          <div className={`flex justify-center gap-4 mb-6 ${shake ? 'animate-pulse' : ''}`}>
+          <div className={`flex justify-center gap-4 mb-6 ${shake ? 'shake' : ''}`}>
             {[0,1,2,3].map(i => (
               <div key={i} className="w-4 h-4 rounded-full border-2 transition-all"
                 style={{ borderColor: '#003865', backgroundColor: pin.length > i ? '#003865' : 'transparent' }} />

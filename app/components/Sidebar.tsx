@@ -4,17 +4,17 @@ import type { Screen } from '../page';
 interface Props { current: Screen; navigate: (s: Screen) => void }
 
 const nav: { screen: Screen; icon: string; label: string }[] = [
-  { screen: 'home',           icon: '⊞',  label: 'Inicio' },
-  { screen: 'transferencias', icon: '⇄',  label: 'Transferencias' },
+  { screen: 'home',           icon: '🏠', label: 'Inicio' },
+  { screen: 'transferencias', icon: '💸', label: 'Transferencias' },
   { screen: 'pagos',          icon: '⚡', label: 'Pago de Servicios' },
   { screen: 'tarjetas',       icon: '💳', label: 'Mis Tarjetas' },
-  { screen: 'movimientos',    icon: '📋', label: 'Movimientos' },
+  { screen: 'movimientos',    icon: '📊', label: 'Movimientos' },
   { screen: 'perfil',         icon: '👤', label: 'Mi Perfil' },
 ];
 
 export default function Sidebar({ current, navigate }: Props) {
   return (
-    <aside className="w-60 flex flex-col shrink-0 min-h-screen" style={{ backgroundColor: '#003865' }}>
+    <aside className="hidden lg:flex w-60 flex-col shrink-0" style={{ backgroundColor: '#003865' }}>
       {/* Logo */}
       <div className="flex items-center gap-3 px-5 py-6 border-b border-white/10">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white text-sm shrink-0"
