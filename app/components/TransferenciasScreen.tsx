@@ -35,7 +35,7 @@ export default function TransferenciasScreen({ navigate: _navigate }: Props) {
         <p className="font-bold text-lg" style={{ color: '#003865' }}>Transferencias</p>
       </div>
       <div className="p-8 flex justify-center">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 w-full max-w-md text-center">
+        <div className="bg-white rounded-2xl p-10 w-full max-w-md text-center border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
           <div className="w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto mb-5" style={{ backgroundColor: '#E6FCF9' }}>✅</div>
           <p className="font-bold text-2xl mb-2" style={{ color: '#003865' }}>¡Transferencia exitosa!</p>
           <p className="text-gray-500 mb-6">Q {amount} enviados correctamente</p>
@@ -86,7 +86,7 @@ export default function TransferenciasScreen({ navigate: _navigate }: Props) {
           </div>
 
           {/* Step content */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+          <div className="bg-white rounded-2xl p-7 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
             {step === 1 && (
               <div>
                 <p className="font-bold text-base mb-4" style={{ color: '#003865' }}>Selecciona la cuenta origen</p>

@@ -29,7 +29,7 @@ export default function PagosScreen({ navigate: _navigate }: Props) {
         <p className="font-bold text-xl" style={{ color: '#003865' }}>Pago de servicios</p>
       </div>
       <div className="p-6 lg:p-8 flex justify-center">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 w-full max-w-md text-center">
+        <div className="bg-white rounded-2xl p-10 w-full max-w-md text-center border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
           <div className="w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto mb-6" style={{ backgroundColor: '#E6FCF9' }}>✅</div>
           <p className="font-bold text-2xl mb-2" style={{ color: '#003865' }}>¡Pago realizado!</p>
           <p className="text-gray-500 mb-7">{selected.name} — Q {amount}</p>
@@ -80,7 +80,7 @@ export default function PagosScreen({ navigate: _navigate }: Props) {
           {/* Payment form */}
           <div>
             <p className="font-semibold text-base mb-5" style={{ color: '#003865' }}>Datos del pago</p>
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7 space-y-6">
+            <div className="bg-white rounded-2xl p-7 space-y-6 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
               {selected ? (
                 <div className="flex items-center gap-3 p-4 rounded-xl" style={{ backgroundColor: '#F0FBFC' }}>
                   <span className="text-2xl">{selected.icon}</span>

@@ -66,7 +66,7 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
 
           {/* Details column */}
           <div className="lg:col-span-3 flex flex-col gap-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+            <div className="bg-white rounded-2xl p-7 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
               <div className="flex items-start justify-between mb-6">
                 <div>
                   <p className="font-bold text-xl" style={{ color: '#003865' }}>{card.type}</p>
@@ -129,7 +129,7 @@ export default function TarjetasScreen({ navigate: _navigate }: Props) {
             </div>
 
             {/* Card info */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="bg-white rounded-2xl p-6 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
               <p className="font-bold text-base mb-4" style={{ color: '#003865' }}>Información de la tarjeta</p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl" style={{ backgroundColor: '#F8F9FA' }}>

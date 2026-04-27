@@ -43,17 +43,17 @@ export default function MovimientosScreen({ navigate: _navigate }: Props) {
 
         {/* Summary cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div className="bg-white rounded-2xl p-6 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
             <p className="text-xs text-gray-400 mb-1">Saldo disponible</p>
             <p className="text-2xl font-bold" style={{ color: '#003865' }}>{fmt(acc.balance, acc.currency === 'USD' ? '$' : 'Q')}</p>
             <p className="text-xs text-gray-400 mt-1">{acc.type}</p>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div className="bg-white rounded-2xl p-6 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
             <p className="text-xs text-gray-400 mb-1">Total entradas</p>
             <p className="text-2xl font-bold text-green-600">+{fmt(credits)}</p>
             <p className="text-xs text-gray-400 mt-1">{all.filter(t => t.type === 'credit').length} transacciones</p>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div className="bg-white rounded-2xl p-6 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
             <p className="text-xs text-gray-400 mb-1">Total salidas</p>
             <p className="text-2xl font-bold text-red-500">-{fmt(debits)}</p>
             <p className="text-xs text-gray-400 mt-1">{all.filter(t => t.type === 'debit').length} transacciones</p>
@@ -61,7 +61,7 @@ export default function MovimientosScreen({ navigate: _navigate }: Props) {
         </div>
 
         {/* Filters + table */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-2xl overflow-hidden border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
           <div className="flex items-center gap-3 px-6 py-5 border-b border-gray-50">
             <p className="font-bold text-base flex-1" style={{ color: '#003865' }}>Historial de transacciones</p>
             {(['todos','credito','debito'] as const).map(f => (

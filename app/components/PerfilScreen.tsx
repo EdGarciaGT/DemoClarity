@@ -31,7 +31,7 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
           {/* Left — user card */}
           <div className="flex flex-col gap-6">
             {/* Profile card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-7">
+            <div className="bg-white rounded-2xl p-7 border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-white shrink-0"
                   style={{ backgroundColor: '#003865' }}>EG</div>
@@ -74,7 +74,7 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
           {/* Right — products + settings */}
           <div className="lg:col-span-2 flex flex-col gap-7">
             {/* Products */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-white rounded-2xl overflow-hidden border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
               <div className="px-6 py-5 border-b border-gray-50">
                 <p className="font-bold text-base" style={{ color: '#003865' }}>Mis productos</p>
               </div>
@@ -104,7 +104,7 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
             </div>
 
             {/* Settings */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-white rounded-2xl overflow-hidden border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
               <div className="px-6 py-5 border-b border-gray-50">
                 <p className="font-bold text-base" style={{ color: '#003865' }}>Configuración y seguridad</p>
               </div>
@@ -133,7 +133,7 @@ export default function PerfilScreen({ navigate: _navigate }: Props) {
                 { icon: '📞', label: '1801-123-4567',    sub: 'Línea bancaria' },
                 { icon: '❓', label: 'Centro de ayuda',  sub: 'Preguntas frecuentes' },
               ].map(item => (
-                <button key={item.label} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left hover:shadow-md transition-shadow">
+                <button key={item.label} className="bg-white rounded-2xl p-5 text-left hover:shadow-md transition-shadow border border-gray-200" style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
                   <span className="text-2xl">{item.icon}</span>
                   <p className="text-sm font-semibold mt-3" style={{ color: '#003865' }}>{item.label}</p>
                   <p className="text-xs text-gray-400 mt-0.5">{item.sub}</p>
