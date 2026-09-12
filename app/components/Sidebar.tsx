@@ -9,6 +9,7 @@ const nav: { screen: Screen; icon: string; label: string }[] = [
   { screen: 'pagos',          icon: '⚡', label: 'Pago de Servicios' },
   { screen: 'tarjetas',       icon: '💳', label: 'Mis Tarjetas' },
   { screen: 'movimientos',    icon: '📊', label: 'Movimientos' },
+  { screen: 'regalos',        icon: '🎁', label: 'Inventario de Regalos' },
   { screen: 'perfil',         icon: '👤', label: 'Mi Perfil' },
 ];
 

@@ -7,9 +7,10 @@ import TransferenciasScreen from './components/TransferenciasScreen';
 import PagosScreen from './components/PagosScreen';
 import TarjetasScreen from './components/TarjetasScreen';
 import PerfilScreen from './components/PerfilScreen';
+import RegalosScreen from './components/RegalosScreen';
 import Sidebar from './components/Sidebar';
 
-export type Screen = 'home' | 'movimientos' | 'transferencias' | 'pagos' | 'tarjetas' | 'perfil';
+export type Screen = 'home' | 'movimientos' | 'transferencias' | 'pagos' | 'tarjetas' | 'perfil' | 'regalos';
 
 const bottomNav: { screen: Screen; icon: string; label: string }[] = [
   { screen: 'home',           icon: '🏠', label: 'Inicio' },
@@ -40,6 +41,7 @@ export default function App() {
             {screen === 'pagos'          && <PagosScreen navigate={navigate} />}
             {screen === 'tarjetas'       && <TarjetasScreen navigate={navigate} />}
             {screen === 'perfil'         && <PerfilScreen navigate={navigate} />}
+            {screen === 'regalos'        && <RegalosScreen navigate={navigate} />}
           </div>
         </div>
       </div>

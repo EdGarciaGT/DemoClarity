@@ -25,6 +25,7 @@ export default function HomeScreen({ navigate }: Props) {
     { label: 'Pagar servicio', icon: '⚡', screen: 'pagos'           as Screen },
     { label: 'Mis tarjetas',   icon: '💳', screen: 'tarjetas'        as Screen },
     { label: 'Movimientos',    icon: '📊', screen: 'movimientos'     as Screen },
+    { label: 'Regalos',        icon: '🎁', screen: 'regalos'         as Screen },
   ];
 
   return (
